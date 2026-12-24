@@ -6,7 +6,7 @@
 
 [![A man in headphones stands behind a plant. The rest of the room is empty.](media/preview.jpg)](media/demo.mp4)
 
-Recording a podcast by yourself? Put on headphones and press Record. Every now and then the man behind the plant will say “угу”, “мгм” or “ага”. He has no objections.
+Recording a podcast by yourself? Put on headphones and press Record. Every now and then, the man behind the plant will say “uh-huh,” “mm-hmm,” or “yeah.” He has no objections.
 
 REAPER records your microphone. This JSFX listens for a gap and plays one of six short responses on the track output. Pause or stop recording and he stops too.
 
