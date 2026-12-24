@@ -1,0 +1,29 @@
+name: Publish You can say everything 1.2.0
+on:
+  push:
+    branches: [main]
+    paths: [releases/v1.2.0.md]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the release bundle
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -q downloads/You_can_say_everything_1.2.0.zip -d "$RUNNER_TEMP/ycse"
+          diff -r Patch34 "$RUNNER_TEMP/ycse/Patch34"
+          diff -r Extras "$RUNNER_TEMP/ycse/Extras"
+          cp web/index.html "$RUNNER_TEMP/You_can_say_everything_Recorder.html"
+      - name: Create the release if it does not already exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.2.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.2.0 --target "$GITHUB_SHA" --title 'You can say everything 1.2.0' --notes-file releases/v1.2.0.md downloads/You_can_say_everything_1.2.0.zip "$RUNNER_TEMP/You_can_say_everything_Recorder.html" media/demo.mp4

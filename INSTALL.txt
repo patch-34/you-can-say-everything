@@ -1,0 +1,21 @@
+You can say everything 1.2.0 | Patch34
+EN
+Copy Patch34 into REAPER's Effects folder. Merge folders if needed.
+Restart REAPER and search for Patch34. Put the effect last in normal FX.
+Choose Record: input, arm the mic track, enable input monitoring and wear headphones.
+Input FX and post-FX output recording can print the replies.
+
+RU
+Скопируй Patch34 в папку Effects в каталоге ресурсов REAPER.
+Если Patch34 уже есть, добавь в неё папку YouCanSayEverything.
+Перезапусти REAPER, найди Patch34 и добавь эффект последним в обычную цепочку FX.
+Выбери Record: input, включи Record Arm и Monitor Input. Надень наушники.
+В Input FX или при записи выхода после FX реплики могут попасть в файл.
+
+Optional / Необязательно
+Actions > Show action list > New action > Load ReaScript
+Extras/Patch34_Register_JSFX.lua
+Run, review the list and restart REAPER to group effects in Developers > Patch34.
+Запусти скрипт, проверь список и перезапусти REAPER для группировки в Developers > Patch34.
+
+https://github.com/patch-34/you-can-say-everything
